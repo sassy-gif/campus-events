@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HU Events — Haramaya University Campus Events</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ══════════════════ LOADER ══════════════════ -->
+<div id="loader">
+  <div class="loader-inner">
+    <span class="loader-logo">HU</span>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <p>Loading Campus Events…</p>
+  </div>
+</div>
+
+<!-- ══════════════════ NAVBAR ══════════════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo"><span>HU</span> Events</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#events">Events</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#featured">Featured</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#clubs">Clubs</a></li>
+      <li><a href="#testimonials">Students</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-orb orb3"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge reveal">📍 Haramaya University, Ethiopia</div>
+    <h1 class="hero-title">
+      <span class="line" data-text="Campus">Campus</span>
+      <span class="line accent" data-text="Events">Events</span>
+      <span class="line" data-text="& Beyond">&amp; Beyond</span>
+    </h1>
+    <p class="hero-sub reveal">Discover workshops, hackathons, cultural shows, sports meets &amp; everything happening across campus — all in one place.</p>
+    <div class="hero-actions reveal">
+      <a href="#events" class="btn-primary">Explore Events</a>
+      <a href="#featured" class="btn-ghost">See Featured ↓</a>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="stat"><strong>120+</strong><span>Events / Year</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>40+</strong><span>Student Clubs</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>15k+</strong><span>Students</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════════ COUNTDOWN ══════════════════ -->
+<section id="countdown-section">
+  <div class="container">
+    <div class="countdown-wrapper reveal">
+      <div class="countdown-label">⚡ Next Big Event — HU TechFest 2025</div>
+      <div class="countdown-timer" id="countdown">
+        <div class="cd-block"><span id="cd-days">00</span><em>Days</em></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block"><span id="cd-hours">00</span><em>Hours</em></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block"><span id="cd-mins">00</span><em>Minutes</em></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block"><span id="cd-secs">00</span><em>Seconds</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CATEGORIES ══════════════════ -->
+<section id="categories">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Browse By</span>
+      <h2>Event Categories</h2>
+    </div>
+    <div class="categories-grid reveal">
+      <button class="cat-card active" data-filter="all">
+        <span class="cat-icon">🎯</span>
+        <strong>All Events</strong>
+        <em>24 events</em>
+      </button>
+      <button class="cat-card" data-filter="technology">
+        <span class="cat-icon">💻</span>
+        <strong>Technology</strong>
+        <em>6 events</em>
+      </button>
+      <button class="cat-card" data-filter="sports">
+        <span class="cat-icon">⚽</span>
+        <strong>Sports</strong>
+        <em>5 events</em>
+      </button>
+      <button class="cat-card" data-filter="education">
+        <span class="cat-icon">📚</span>
+        <strong>Education</strong>
+        <em>4 events</em>
+      </button>
+      <button class="cat-card" data-filter="culture">
+        <span class="cat-icon">🎭</span>
+        <strong>Culture</strong>
+        <em>4 events</em>
+      </button>
+      <button class="cat-card" data-filter="workshop">
+        <span class="cat-icon">🔧</span>
+        <strong>Workshops</strong>
+        <em>3 events</em>
+      </button>
+      <button class="cat-card" data-filter="competition">
+        <span class="cat-icon">🏆</span>
+        <strong>Competitions</strong>
+        <em>2 events</em>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ EVENTS ══════════════════ -->
+<section id="events">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">What's On</span>
+      <h2>Upcoming Events</h2>
+    </div>
+    <div class="events-grid" id="eventsGrid">
+
+      <div class="event-card reveal" data-category="technology">
+        <div class="event-img" style="--c:#f97316">
+          <span class="event-img-icon">💻</span>
+          <span class="event-badge technology">Technology</span>
+        </div>
+        <div class="event-body">
+          <h3>HU TechFest 2025</h3>
+          <div class="event-meta">
+            <span>📅 July 18, 2025</span>
+            <span>⏰ 9:00 AM</span>
+          </div>
+          <div class="event-meta">
+            <span>📍 Main Auditorium</span>
+          </div>
+          <p>A full-day technology festival featuring hackathons, robotics demos, AI talks and startup pitches from HU's brightest minds.</p>
+          <a href="#" class="btn-register">Register Now →</a>
+        </div>
+      </div>
+
+      <div class="event-card reveal" data-category="culture">
+        <div class="event-img" style="--c:#a855f7">
+          <span class="event-img-icon">🎭</span>
+          <span class="event-badge culture">Culture</span>
+        </div>
+        <div class="event-body">
+          <h3>Cultural Diversity Night</h3>
+          <div class="event-meta">
+            <span>📅 July 25, 2025</span>
+            <span>⏰ 6:00 PM</span>
+          </div>
+          <div class="event-meta">
+            <span>📍 Open Air Theatre</span>
+          </div>
+          <p>Celebrate the rich cultural tapestry of Ethiopia with traditional music, dance performances, art exhibitions and regional cuisine.</p>
+          <a href="#" class="btn-register">Register Now →</a>
+        </div>
+      </div>
+
+      <div class="event-card reveal" data-category="sports">
+        <div class="event-img" style="--c:#22c55e">
+          <span class="event-img-icon">⚽</span>
+          <span class="event-badge sports">Sports</span>
+        </div>
+        <div class="event-body">
+          <h3>Inter-Faculty Football Cup</h3>
+          <div class="event-meta">
+            <span>📅 Aug 3, 2025</span>
+            <span>⏰ 8:00 AM</span>
+          </div>
+          <div class="event-meta">
+            <span>📍 HU Sports Ground</span>
+          </div>
+          <p>12 faculty teams compete in the most anticipated football tournament of the academic year. Come support your faculty!</p>
+          <a href="#" class="btn-register">Register Now →</a>
+        </div>
+      </div>
+
+      <div class="event-card reveal" data-category="education">
+        <div class="event-img" style="--c:#3b82f6">
+          <span class="event-img-icon">📚</span>
+          <span class="event-badge education">Education</span>
+        </div>
+        <div class="event-body">
+          <h3>Research Symposium 2025</h3>
+          <div class="event-meta">
+            <span>📅 Aug 10, 2025</span>
+            <span>⏰ 10:00 AM</span>
+          </div>
+          <div class="event-meta">
+            <span>📍 Science Complex</span>
+          </div>
+          <p>Annual research symposium where students and faculty present groundbreaking research across agriculture, science and technology.</p>
+          <a href="#" class="btn-register">Register Now →</a>
+        </div>
+      </div>
+
+      <div class="event-card reveal" data-category="workshop">
+        <div class="event-img" style="--c:#f59e0b">
+          <span class="event-img-icon">🔧</span>
+          <span class="event-badge workshop">Workshop</span>
+        </div>
+        <div class="event-body">
+          <h3>AI & Machine Learning Bootcamp</h3>
+          <div class="event-meta">
+            <span>📅 Aug 15, 2025</span>
+            <span>⏰ 9:00 AM</span>
+          </div>
+          <div class="event-meta">
+            <span>📍 CS Lab Block B</span>
+          </div>
+          <p>3-day intensive bootcamp covering Python, data science fundamentals and machine learning projects. Limited to 50 participants.</p>
+          <a href="#" class="btn-register">Register Now →</a>
+        </div>
+      </div>
+
+      <div class="event-card reveal" data-category="competition">
+        <div class="event-img" style="--c:#ec4899">
+          <span class="event-img-icon">🏆</span>
+          <span class="event-badge competition">Competition</span>
+        </div>
+        <div class="event-body">
+          <h3>National Debate Championship</h3>
+          <div class="event-meta">
+            <span>📅 Aug 22, 2025</span>
+            <span>⏰ 2:00 PM</span>
+          </div>
+          <div class="event-meta">
+            <span>📍 Law Faculty Hall</span>
+          </div>
+          <p>HU hosts the regional round of the national university debate championship. Open topics on policy, economy and social issues.</p>
+          <a href="#" class="btn-register">Register Now →</a>
+        </div>
+      </div>
+
+      <div class="event-card reveal" data-category="sports">
+        <div class="event-img" style="--c:#06b6d4">
+          <span class="event-img-icon">🏃</span>
+          <span class="event-badge sports">Sports</span>
+        </div>
+        <div class="event-body">
+          <h3>HU Marathon 5K &amp; 10K</h3>
+          <div class="event-meta">
+            <span>📅 Sep 5, 2025</span>
+            <span>⏰ 6:30 AM</span>
+          </div>
+          <div class="event-meta">
+            <span>📍 University Campus</span>
+          </div>
+          <p>Annual campus marathon open to all students and staff. Run for health, medals, and a chance to win exciting prizes!</p>
+          <a href="#" class="btn-register">Register Now →</a>
+        </div>
+      </div>
+
+      <div class="event-card reveal" data-category="education">
+        <div class="event-img" style="--c:#8b5cf6">
+          <span class="event-img-icon">🎓</span>
+          <span class="event-badge education">Education</span>
+        </div>
+        <div class="event-body">
+          <h3>Career Fair &amp; Industry Connect</h3>
+          <div class="event-meta">
+            <span>📅 Sep 12, 2025</span>
+            <span>⏰ 9:00 AM</span>
+          </div>
+          <div class="event-meta">
+            <span>📍 University Hall</span>
+          </div>
+          <p>Meet 50+ companies, NGOs, and government agencies. Bring your CV and explore internships, jobs and graduate programs.</p>
+          <a href="#" class="btn-register">Register Now →</a>
+        </div>
+      </div>
+
+    </div>
+    <div id="noResults" class="no-results" style="display:none">
+      <span>😕</span>
+      <p>No events found in this category.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ FEATURED ══════════════════ -->
+<section id="featured">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Spotlight</span>
+      <h2>Featured Event</h2>
+    </div>
+    <div class="featured-card reveal">
+      <div class="featured-visual">
+        <div class="featured-glow"></div>
+        <div class="featured-badge-top">⭐ FEATURED</div>
+        <div class="featured-icon">💻</div>
+        <div class="featured-tag-row">
+          <span class="tag">Technology</span>
+          <span class="tag">Competition</span>
+          <span class="tag">Free Entry</span>
+        </div>
+      </div>
+      <div class="featured-info">
+        <h2>HU TechFest 2025</h2>
+        <p class="featured-desc">The biggest technology festival at Haramaya University is back! Join hundreds of students for a full day of innovation, learning and competition. This year's theme is <em>"Technology for Sustainable Development"</em> — featuring live hackathons, AI workshops, drone racing, startup pitch competitions and keynote speakers from Ethiopia's top tech companies.</p>
+        <ul class="featured-details">
+          <li><span>📅</span> <strong>Date:</strong> July 18, 2025</li>
+          <li><span>⏰</span> <strong>Time:</strong> 9:00 AM – 7:00 PM</li>
+          <li><span>📍</span> <strong>Location:</strong> Main Auditorium + Campus Grounds</li>
+          <li><span>👥</span> <strong>Capacity:</strong> 500 participants</li>
+          <li><span>🏆</span> <strong>Prize Pool:</strong> ETB 50,000</li>
+        </ul>
+        <div class="featured-actions">
+          <a href="#" class="btn-primary">Register Free</a>
+          <a href="#" class="btn-ghost">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ GALLERY ══════════════════ -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Campus Life</span>
+      <h2>Event Gallery</h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item gi-tall" style="--gc:#f97316">
+        <div class="gallery-overlay">
+          <span>💻 TechFest 2024</span>
+        </div>
+        <div class="gallery-placeholder">
+          <span>💻</span>
+          <p>TechFest 2024</p>
+        </div>
+      </div>
+      <div class="gallery-item" style="--gc:#22c55e">
+        <div class="gallery-overlay"><span>⚽ Football Cup</span></div>
+        <div class="gallery-placeholder"><span>⚽</span><p>Football Cup</p></div>
+      </div>
+      <div class="gallery-item" style="--gc:#a855f7">
+        <div class="gallery-overlay"><span>🎭 Cultural Night</span></div>
+        <div class="gallery-placeholder"><span>🎭</span><p>Cultural Night</p></div>
+      </div>
+      <div class="gallery-item gi-wide" style="--gc:#3b82f6">
+        <div class="gallery-overlay"><span>📚 Research Symposium</span></div>
+        <div class="gallery-placeholder"><span>📚</span><p>Research Symposium</p></div>
+      </div>
+      <div class="gallery-item" style="--gc:#ec4899">
+        <div class="gallery-overlay"><span>🏆 Debate Championship</span></div>
+        <div class="gallery-placeholder"><span>🏆</span><p>Debate Championship</p></div>
+      </div>
+      <div class="gallery-item" style="--gc:#f59e0b">
+        <div class="gallery-overlay"><span>🔧 AI Bootcamp</span></div>
+        <div class="gallery-placeholder"><span>🔧</span><p>AI Bootcamp</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CLUBS ══════════════════ -->
+<section id="clubs">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Get Involved</span>
+      <h2>Student Clubs &amp; Organizations</h2>
+    </div>
+    <div class="clubs-grid">
+      <div class="club-card reveal">
+        <div class="club-icon" style="--cc:#f97316">💻</div>
+        <h4>HU Tech Club</h4>
+        <p>Coding, open-source projects, hackathons and tech talks for CS enthusiasts.</p>
+        <span class="club-members">👥 320 members</span>
+      </div>
+      <div class="club-card reveal">
+        <div class="club-icon" style="--cc:#22c55e">⚽</div>
+        <h4>Athletics Union</h4>
+        <p>Football, athletics, basketball and all competitive inter-university sports.</p>
+        <span class="club-members">👥 580 members</span>
+      </div>
+      <div class="club-card reveal">
+        <div class="club-icon" style="--cc:#a855f7">🎭</div>
+        <h4>Arts & Drama Society</h4>
+        <p>Theatre, poetry, traditional dance and creative arts expression on campus.</p>
+        <span class="club-members">👥 210 members</span>
+      </div>
+      <div class="club-card reveal">
+        <div class="club-icon" style="--cc:#3b82f6">🌱</div>
+        <h4>Agri-Innovation Club</h4>
+        <p>Sustainable farming tech, agricultural research and rural entrepreneurship.</p>
+        <span class="club-members">👥 190 members</span>
+      </div>
+      <div class="club-card reveal">
+        <div class="club-icon" style="--cc:#f59e0b">📰</div>
+        <h4>Student Press & Media</h4>
+        <p>Campus journalism, photography, radio broadcasting and digital media production.</p>
+        <span class="club-members">👥 140 members</span>
+      </div>
+      <div class="club-card reveal">
+        <div class="club-icon" style="--cc:#ec4899">🤝</div>
+        <h4>Community Service Club</h4>
+        <p>Volunteering, outreach programs and social impact initiatives in Haramaya town.</p>
+        <span class="club-members">👥 260 members</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ TESTIMONIALS ══════════════════ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Student Voices</span>
+      <h2>What Students Say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <p>TechFest changed my life. I won the hackathon, got an internship offer, and found a co-founder for my startup — all in one day. HU Events is an absolute gem.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="--ta:#f97316">AK</div>
+          <div>
+            <strong>Abel Kebede</strong>
+            <span>Computer Science, Year 3</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <p>I joined the Arts & Drama Society through the campus events platform. Performing at Cultural Diversity Night in front of 1000 students was unforgettable!</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="--ta:#a855f7">SM</div>
+          <div>
+            <strong>Sara Mohammed</strong>
+            <span>Economics, Year 2</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <p>The Research Symposium gave me the confidence to present my thesis publicly. The feedback from industry professionals was incredibly valuable for my academic growth.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="--ta:#22c55e">YT</div>
+          <div>
+            <strong>Yonas Tadesse</strong>
+            <span>Agricultural Science, Year 4</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <p>The Career Fair literally got me a job! I connected with 5 companies, had 2 interviews on the spot, and received an offer within a week. Highly recommend.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="--ta:#3b82f6">BH</div>
+          <div>
+            <strong>Biniam Haile</strong>
+            <span>Business Administration, Final Year</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ FAQ ══════════════════ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Help Center</span>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list reveal" id="faqList">
+
+      <div class="faq-item">
+        <button class="faq-q">How do I register for an event? <span class="faq-arrow">↓</span></button>
+        <div class="faq-a"><p>Click the "Register Now" button on any event card. You'll be redirected to a registration form. Fill in your student ID, name, and department. You'll receive a confirmation email within 24 hours.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Are campus events free for students? <span class="faq-arrow">↓</span></button>
+        <div class="faq-a"><p>Most events are completely free for registered Haramaya University students. Some specialized workshops with external facilitators may have a nominal participation fee, clearly marked on the event card.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">How can I propose or organize a new event? <span class="faq-arrow">↓</span></button>
+        <div class="faq-a"><p>Any student or club can propose an event through the Student Affairs Office. Submit a proposal form at least 3 weeks before your intended date. Include a brief description, budget estimate, and expected participation numbers.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Can I join multiple student clubs? <span class="faq-arrow">↓</span></button>
+        <div class="faq-a"><p>Absolutely! You can join as many clubs as you wish. Visit the respective club registration booths during orientation week or contact the club president directly through the contacts listed on this page.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">What happens if I can't attend after registering? <span class="faq-arrow">↓</span></button>
+        <div class="faq-a"><p>Please cancel your registration at least 48 hours before the event by emailing events@hu.edu.et with your registration details. This allows us to offer your spot to waitlisted students.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Are events open to the public or only HU students? <span class="faq-arrow">↓</span></button>
+        <div class="faq-a"><p>Most events are primarily for HU students and staff. However, large-scale events like TechFest and the Career Fair welcome external guests. Check the specific event page for eligibility details.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CONTACT / FOOTER ══════════════════ -->
+<footer id="contact">
+  <div class="footer-top">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><span>HU</span> Events</div>
+        <p>Your official campus event platform for Haramaya University — connecting students to opportunities, culture, knowledge and community.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Twitter">𝕏</a>
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="Telegram">✈</a>
+          <a href="#" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#events">Upcoming Events</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#clubs">Student Clubs</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>University</h5>
+        <ul>
+          <li><a href="#">Haramaya University</a></li>
+          <li><a href="#">Student Affairs Office</a></li>
+          <li><a href="#">Academic Calendar</a></li>
+          <li><a href="#">Student Portal</a></li>
+          <li><a href="#">Library</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li>📍 Haramaya, Oromia, Ethiopia</li>
+          <li>📞 +251 25 663 0000</li>
+          <li>📧 events@hu.edu.et</li>
+          <li>🌐 www.haramaya.edu.et</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2025 Haramaya University Events Platform. Built with  for HU Students.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- back to top -->
+<button id="backToTop" aria-label="Back to top">↑</button>
+
+<script src="app.js"></script>
+</body>
+</html>
